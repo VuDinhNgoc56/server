@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <form id="addUser">
+                    <label for="nhapten"> Nhập tên </label>
+                    <input type="text" id="name" placeholder="Nhập tên "/>
+                    <label for="nhập lớp ">Nhập lớp </label>
+                    <input type="text" id="classes" placeholder="nhập lớp ">
+
+                    <button>Thêm</button>
+            </form>
+            <script>
+                        document.getElementById("addUser").addEventListener('submit', async(e) => {
+                                e.preventDefault();
+                         let name = document.getElementById("name").value;
+                         let classes = document.getElementById("classes").value;
+                         try {
+                            
+                                const response = await fetch('https://hungserver1.vercel.app/addUser',{
+                                        method: "POST",
+                                        headers: {
+                                                "Content-Type": "application/json"
+                                        },
+                                        body: JSON.stringify({name , classes})
+                                        
+                                })
+                                if(response.ok){
+                                            alert("đã thêm dữ liệu thành công");
+                                            window.location.reload();
+                                            }
+                                else {
+                                        const responseError = await response.text();
+                                        console.log("Lỗi"+ responseError);
+                                }
+                         }
+                         catch (error){
+                                console.error("Lỗi đẩy dữ liệu ");
+                         }
+                        })
+
+
+            </script>
+    
+</body>
+</html>
